@@ -1,13 +1,21 @@
 # ros-line-tracking
 
-ROS 기반 차선 추적 및 정지 제어 자율주행자동차 구현 프로젝트입니다.
+ROS 2 Humble 기반 노란선 주행 자율주행 로봇 프로젝트입니다. (Jetson + LEGO Build HAT)
 
-## 개요
-- 카메라 영상 기반 노란선 차선 인식 및 횡단보도 정지 판단
-- PID 제어를 통한 조향·주행 출력 생성 및 모터 제어 연동
-- 주요 노드: `/keyboard_node`, `/drive_node`, `/motor_ctrl`
+## 기능
+- 카메라 영상에서 노란선을 인식해 두 선 사이를 주행 (PD 제어)
+- 목적지 선택 (1: 학교, 2: 집) 후 갈림길에서 좌/우회전
+- Haar cascade로 정지 표지판을 인식해 정지
+- 트랙 지도에 현재 위치를 실시간 표시
+
+## ROS 2 노드
+`camera`, `sign`, `lane`, `drive`, `map`
 
 ## 저장소 구성
-- `src/`: ROS 노드 및 제어 소스 코드
-- `docs/`: 설계 메모 및 실험 기록
-- `photos/`: 주행 테스트 및 실행 화면 캡처
+- `src/`: ROS 2 패키지 소스 코드
+- `photos/`: 작품 사진
+
+![완성 사진](photos/main.jpg)
+## 주행 영상
+- [로봇 주행 영상](videos/driving.mp4)
+- [로봇 카메라 화면 (차선 인식 · 정지)](videos/camera.mp4)
